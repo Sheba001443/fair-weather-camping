@@ -374,12 +374,14 @@ async function getWeather(place, start, end) {
     const score =
         average(scores) * 0.7 +
         Math.min(...scores) * 0.3;
-
-    return {
-        name: place[0],
-        score: score,
-        days: days
-    };
+return {
+    name: place[0],
+    lat: place[1],
+    lon: place[2],
+    score: score,
+    days: days
+};
+    
 }
 
 function ratingDescription(score) {
@@ -438,6 +440,10 @@ async function findWeather() {
         `;
 
         places.forEach(place => {
+const marker = L.marker([place.lat, place.lon]).addTo(map);
+
+marker.bindPopup(`<b>${place.name}</b><br>Weather rating: ${place.score.toFixed(1)}/10`);
+const marker = L.marker([place[1], place[2]]).addTo(map);
             const score = Math.floor(place.score * 10) / 10;
             const days = place.days;
 
