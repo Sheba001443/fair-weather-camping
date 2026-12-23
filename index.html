@@ -440,11 +440,17 @@ async function findWeather() {
         `;
 
        places.forEach(place => {
-    const marker = L.marker([place.lat, place.lon]).addTo(map);
-
-    marker.bindPopup(`<b>${place.name}</b><br>Weather rating: ${place.score.toFixed(1)}/10`);
-
     const score = Math.floor(place.score * 10) / 10;
+
+const marker = L.circleMarker([place.lat, place.lon], {
+    radius: 8,
+    color: "#333333",
+    weight: 1,
+    fillColor: score >= 8 ? "#16a34a" : score >= 4 ? "#f59e0b" : "#dc2626",
+    fillOpacity: 0.9
+}).addTo(map);
+
+marker.bindPopup(`<b>${place.name}</b><br>Weather rating: ${score.toFixed(1)}/10`);
     const days = place.days;
 
             let colour = "poor";
