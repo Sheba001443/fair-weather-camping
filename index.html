@@ -439,13 +439,13 @@ async function findWeather() {
             ${failed ? failed + " forecasts unavailable." : ""}</p>
         `;
 
-        places.forEach(place => {
-const marker = L.marker([place.lat, place.lon]).addTo(map);
+       places.forEach(place => {
+    const marker = L.marker([place.lat, place.lon]).addTo(map);
 
-marker.bindPopup(`<b>${place.name}</b><br>Weather rating: ${place.score.toFixed(1)}/10`);
-const marker = L.marker([place[1], place[2]]).addTo(map);
-            const score = Math.floor(place.score * 10) / 10;
-            const days = place.days;
+    marker.bindPopup(`<b>${place.name}</b><br>Weather rating: ${place.score.toFixed(1)}/10`);
+
+    const score = Math.floor(place.score * 10) / 10;
+    const days = place.days;
 
             let colour = "poor";
             if (score >= 9) colour = "excellent";
