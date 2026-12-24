@@ -450,7 +450,7 @@ async function findWeather() {
                         <h3>${best.name}</h3>
                         <p>${ratingDescription(best.score)}</p>
                     </div>
-                    <div class="score excellent">
+                    <div class="score ${best.score >= 9 ? 'excellent' : best.score >= 8 ? 'good' : best.score >= 4 ? 'mixed' : 'poor'}">
                         ${best.score.toFixed(1)}
                         <small>out of 10</small>
                     </div>
