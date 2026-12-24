@@ -524,6 +524,7 @@ async function findWeather() {
     const end = document.getElementById("end").value;
     const results = document.getElementById("results");
     const button = document.querySelector(".search-box button");
+    markers.clearLayers();
 const selectedRegion = document.getElementById("region").value;
 
 let selectedDestinations = selectedRegion === "all"
