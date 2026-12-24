@@ -441,6 +441,7 @@ async function findWeather() {
 
         if (places.length > 0) {
             const best = places[0];
+            console.log("Best destination:", best);
 
             results.innerHTML += `
                 <div class="destination" style="border: 3px solid #16a34a; margin-bottom: 20px;">
