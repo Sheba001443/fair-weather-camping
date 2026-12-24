@@ -451,6 +451,18 @@ const marker = L.circleMarker([place.lat, place.lon], {
 }).addTo(map);
 
 marker.bindPopup(`<b>${place.name}</b><br>Weather rating: ${score.toFixed(1)}/10`);
+
+marker.on('click', () => {
+    const destinationCard = document.getElementById(
+        `destination-${place.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`
+    );
+
+    if (destinationCard) {
+        destinationCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        destinationCard.style.outline = '3px solid #16a34a';
+        setTimeout(() => destinationCard.style.outline = '', 2500);
+    }
+});
     const days = place.days;
 
             let colour = "poor";
@@ -472,7 +484,7 @@ marker.bindPopup(`<b>${place.name}</b><br>Weather rating: ${score.toFixed(1)}/10
             `).join("");
 
             results.innerHTML += `
-                <div class="destination">
+                <div class="destination" id="destination-${place.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}">
                     <div>
                         <h3>${place.name}</h3>
                         <p>${ratingDescription(score)}</p>
