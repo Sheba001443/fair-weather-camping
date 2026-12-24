@@ -494,8 +494,9 @@ const selectedDestinations = selectedRegion === "all"
         "Best destinations for your dates";
 
     try {
-        const forecasts = await Promise.allSettled(
-            destinations.map(place => getWeather(place, start, end))
+const forecasts = await Promise.allSettled(
+    selectedDestinations.map(place => getWeather(place, start, end))
+);
         );
 
         const places = forecasts
@@ -509,7 +510,7 @@ const selectedDestinations = selectedRegion === "all"
             throw new Error("No forecasts available");
         }
 
-                const failed = destinations.length - places.length;
+                const failed = selectedDestinations.length - places.length;
 
         results.innerHTML += `
             <p>Compared ${places.length} UK destinations.
