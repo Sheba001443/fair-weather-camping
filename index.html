@@ -497,7 +497,7 @@ const selectedDestinations = selectedRegion === "all"
 const forecasts = await Promise.allSettled(
     selectedDestinations.map(place => getWeather(place, start, end))
 );
-        );
+    
 
         const places = forecasts
             .filter(result => result.status === "fulfilled")
