@@ -498,14 +498,19 @@ marker.on('click', () => {
             const rain = average(days.map(d => d.rain)).toFixed(1);
             const gust = Math.max(...days.map(d => d.gust)).toFixed(0);
 
-            const dailyDetails = days.map(day => `
-                <p>
-                    ${day.date}: ${day.temp}°C,
-                    rain ${day.rain} mm,
-                    gusts ${day.gust} mph —
-                    ${day.score.toFixed(1)}/10
-                </p>
-            `).join("");
+          const dailyDetails = days.map(day => `
+    <div style="padding: 12px 0; border-bottom: 1px solid #ddd;">
+        <h4>${day.date}</h4>
+        <p>🌡️ Daytime high: ${day.temp}°C</p>
+        <p>🌙 Overnight low: ${day.night}°C</p>
+        <p>🌧️ Rainfall: ${day.rain} mm</p>
+        <p>☔ Chance of rain: ${day.chance}%</p>
+        <p>💨 Wind speed: ${day.wind} mph</p>
+        <p>💨 Strongest gust: ${day.gust} mph</p>
+        <p>☀️ Sunshine: ${(day.sunshine / 3600).toFixed(1)} hours</p>
+        <p>⭐ Daily weather score: ${day.score.toFixed(1)}/10</p>
+    </div>
+`).join("");
 
             results.innerHTML += `
                 <div class="destination" id="destination-${place.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}">
