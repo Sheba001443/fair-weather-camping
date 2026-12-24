@@ -440,7 +440,7 @@ async function findWeather() {
         `;
 
        places.forEach(place => {
-    const score = Math.floor(place.score * 10) / 10;
+       const score = Number(place.score.toFixed(1));
 
 const marker = L.circleMarker([place.lat, place.lon], {
     radius: 8,
