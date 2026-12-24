@@ -175,6 +175,23 @@ footer {
     <option value="South West">South West</option>
     <option value="South East">South East</option>
     <option value="East of England">East of England</option>
+    
+<label for="postcode">Your home postcode (optional)</label>
+<input
+    type="text"
+    id="postcode"
+    placeholder="e.g. HR1 2AB"
+>
+
+<label for="distance">Maximum distance from home</label>
+<select id="distance">
+    <option value="25">25 miles</option>
+    <option value="50">50 miles</option>
+    <option value="100" selected>100 miles</option>
+    <option value="150">150 miles</option>
+    <option value="200">200 miles</option>
+</select>
+
 </select>
 
     <button onclick="findWeather()">
