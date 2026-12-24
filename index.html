@@ -432,15 +432,33 @@ async function findWeather() {
             throw new Error("No forecasts available");
         }
 
-        const failed = destinations.length - places.length;
+                const failed = destinations.length - places.length;
 
         results.innerHTML += `
             <p>Compared ${places.length} UK destinations.
             ${failed ? failed + " forecasts unavailable." : ""}</p>
         `;
 
-       places.forEach(place => {
-       const score = Number(place.score.toFixed(1));
+        if (places.length > 0) {
+            const best = places[0];
+
+            results.innerHTML += `
+                <div class="destination" style="border: 3px solid #16a34a; margin-bottom: 20px;">
+                    <div>
+                        <h2>🏆 Best destination for your dates</h2>
+                        <h3>${best.name}</h3>
+                        <p>${ratingDescription(best.score)}</p>
+                    </div>
+                    <div class="score excellent">
+                        ${best.score.toFixed(1)}
+                        <small>out of 10</small>
+                    </div>
+                </div>
+            `;
+        }
+
+        places.forEach(place => {
+            const score = Number(place.score.toFixed(1));
 
 const marker = L.circleMarker([place.lat, place.lon], {
     radius: 8,
