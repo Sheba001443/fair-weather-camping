@@ -613,7 +613,7 @@ const marker = L.circleMarker([place.lat, place.lon], {
     weight: 1,
     fillColor: score >= 8 ? "#16a34a" : score >= 4 ? "#f59e0b" : "#dc2626",
     fillOpacity: 0.9
-}).addTo(map);
+}).addTo(markers);
 
 marker.bindPopup(`<b>${place.name}</b><br>Weather rating: ${score.toFixed(1)}/10`);
 
