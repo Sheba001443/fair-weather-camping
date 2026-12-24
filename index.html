@@ -195,9 +195,12 @@ const map = L.map('map').setView([54.5, -3], 5);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap contributors'
 }).addTo(map);
+
 const destinations = [
     ["Cornwall - Newquay", 50.415, -5.073],
+    ["Cornwall - St Ives", 50.211, -5.480],
     ["Devon - Dartmouth", 50.351, -3.579],
+    ["Devon - Exmoor", 51.181, -3.600],
     ["Dorset - Swanage", 50.609, -1.959],
     ["Somerset - Cheddar", 51.279, -2.778],
     ["New Forest - Lyndhurst", 50.873, -1.576],
@@ -208,15 +211,29 @@ const destinations = [
     ["Suffolk - Southwold", 52.327, 1.681],
     ["Cotswolds - Bourton", 51.885, -1.758],
     ["Herefordshire - Ross-on-Wye", 51.914, -2.583],
-    ["Pembrokeshire - Tenby", 51.672, -4.705],
-    ["West Wales - Aberaeron", 52.242, -4.258],
-    ["North Wales - Betws-y-Coed", 53.093, -3.802],
+    ["Shropshire - Church Stretton", 52.537, -2.803],
     ["Peak District - Bakewell", 53.213, -1.675],
     ["Lake District - Keswick", 54.601, -3.134],
+    ["Lake District - Windermere", 54.380, -2.904],
     ["Yorkshire Dales - Hawes", 54.303, -2.196],
+    ["Northumberland - Alnwick", 55.413, -1.706],
+    ["North Yorkshire - Whitby", 54.486, -0.614],
+    ["North Wales - Betws-y-Coed", 53.093, -3.802],
+    ["North Wales - Llandudno", 53.324, -3.827],
+    ["Pembrokeshire - Tenby", 51.672, -4.705],
+    ["West Wales - Aberaeron", 52.242, -4.258],
+    ["Brecon Beacons - Brecon", 51.947, -3.391],
     ["Scottish Highlands - Aviemore", 57.195, -3.828],
-    ["Northern Ireland - Portrush", 55.204, -6.653]
+    ["Scotland - Fort William", 56.819, -5.105],
+    ["Scotland - Loch Lomond", 56.100, -4.640],
+    ["Scotland - Isle of Skye", 57.273, -6.215],
+    ["Northern Ireland - Portrush", 55.204, -6.653],
+    ["Northern Ireland - Enniskillen", 54.344, -7.641],
+    ["Worcestershire - Malvern", 52.111, -2.326],
+    ["Cambridgeshire - Ely", 52.398, 0.263],
+    ["Yorkshire - York", 53.959, -1.082]
 ];
+
 
 const fields = [
     "temperature_2m_max",
