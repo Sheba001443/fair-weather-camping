@@ -470,7 +470,11 @@ async function findWeather() {
     const end = document.getElementById("end").value;
     const results = document.getElementById("results");
     const button = document.querySelector(".search-box button");
+const selectedRegion = document.getElementById("region").value;
 
+const selectedDestinations = selectedRegion === "all"
+    ? destinations
+    : destinations.filter(place => getRegion(place) === selectedRegion);
     const today = new Date();
     const limit = new Date();
     limit.setDate(limit.getDate() + 15);
