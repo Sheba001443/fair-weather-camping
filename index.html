@@ -498,7 +498,7 @@ marker.on('click', () => {
             const rain = average(days.map(d => d.rain)).toFixed(1);
             const gust = Math.max(...days.map(d => d.gust)).toFixed(0);
 
-          const dailyDetails = days.map(day => `
+const dailyDetails = days.map(day => `
     <div style="padding: 12px 0; border-bottom: 1px solid #ddd;">
         <h4>${day.date}</h4>
         <p>🌡️ Daytime high: ${day.temp}°C</p>
