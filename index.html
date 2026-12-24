@@ -455,12 +455,15 @@ marker.bindPopup(`<b>${place.name}</b><br>Weather rating: ${score.toFixed(1)}/10
 marker.on('click', () => {
     const destinationCard = document.getElementById(
         `destination-${place.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`
-    );
+      );
 
     if (destinationCard) {
+        console.log("Found destination:", place.name);
         destinationCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
         destinationCard.style.outline = '3px solid #16a34a';
         setTimeout(() => destinationCard.style.outline = '', 2500);
+    } else {
+        console.log("Could not find destination:", place.name);
     }
 });
     const days = place.days;
