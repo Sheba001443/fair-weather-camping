@@ -424,6 +424,47 @@ function ratingDescription(score) {
     return "Poor camping conditions";
 }
 
+function getRegion(place) {
+    const name = place[0];
+
+    if (name.startsWith("Scotland") ||
+        name.startsWith("Scottish Highlands")) return "Scotland";
+
+    if (name.startsWith("Northern Ireland")) return "Northern Ireland";
+
+    if (name.startsWith("North Wales") ||
+        name.startsWith("West Wales") ||
+        name.startsWith("Pembrokeshire") ||
+        name.startsWith("Brecon Beacons")) return "Wales";
+
+    if (name.startsWith("Peak District") ||
+        name.startsWith("Lake District") ||
+        name.startsWith("Yorkshire") ||
+        name.startsWith("Northumberland") ||
+        name.startsWith("North Yorkshire")) return "Northern England";
+
+    if (name.startsWith("Cotswolds") ||
+        name.startsWith("Herefordshire") ||
+        name.startsWith("Shropshire") ||
+        name.startsWith("Worcestershire")) return "Midlands";
+
+    if (name.startsWith("Cornwall") ||
+        name.startsWith("Devon") ||
+        name.startsWith("Dorset") ||
+        name.startsWith("Somerset")) return "South West";
+
+    if (name.startsWith("New Forest") ||
+        name.startsWith("Isle of Wight") ||
+        name.startsWith("Sussex") ||
+        name.startsWith("Kent")) return "South East";
+
+    if (name.startsWith("Norfolk") ||
+        name.startsWith("Suffolk") ||
+        name.startsWith("Cambridgeshire")) return "East of England";
+
+    return "Other";
+}
+
 async function findWeather() {
     const start = document.getElementById("start").value;
     const end = document.getElementById("end").value;
